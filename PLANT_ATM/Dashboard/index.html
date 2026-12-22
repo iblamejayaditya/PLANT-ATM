@@ -1,0 +1,706 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PLANT ATM | Smart Plant Intelligence</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap');
+
+:root {
+    --green: #237a52;
+    --green-dark: #185b3d;
+    --green-light: #e9f5ed;
+    --bg: #f6f8f5;
+    --white: #ffffff;
+    --text: #1d3026;
+    --muted: #829087;
+    --border: #e9eee9;
+    --orange: #d68b37;
+    --red: #d45c52;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+}
+
+.layout {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* SIDEBAR */
+
+.sidebar {
+    width: 245px;
+    background: #fff;
+    border-right: 1px solid var(--border);
+    padding: 30px 20px;
+    position: fixed;
+    height: 100vh;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 48px;
+}
+
+.brand-icon {
+    width: 43px;
+    height: 43px;
+    border-radius: 13px;
+    background: var(--green-light);
+    display: grid;
+    place-items: center;
+    font-size: 23px;
+}
+
+.brand h2 {
+    font-family: Manrope, sans-serif;
+    font-size: 19px;
+    margin: 0;
+    letter-spacing: -.7px;
+}
+
+.brand p {
+    font-size: 10px;
+    color: var(--muted);
+    margin: 3px 0 0;
+    letter-spacing: 1px;
+}
+
+.nav-label {
+    font-size: 10px;
+    font-weight: 800;
+    color: #a0aaa3;
+    letter-spacing: 1.5px;
+    margin: 0 0 15px 10px;
+}
+
+.nav-item {
+    padding: 13px 14px;
+    margin-bottom: 8px;
+    border-radius: 10px;
+    color: #78867d;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.nav-item.active {
+    background: var(--green-light);
+    color: var(--green);
+}
+
+/* MAIN */
+
+.main {
+    margin-left: 245px;
+    width: calc(100% - 245px);
+    padding: 35px 45px;
+    max-width: 1600px;
+}
+
+.topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 35px;
+    gap: 15px;
+}
+
+.topbar h1 {
+    font-family: Manrope, sans-serif;
+    font-size: 25px;
+    margin: 0;
+    letter-spacing: -.8px;
+}
+
+.topbar p {
+    margin: 7px 0 0;
+    font-size: 13px;
+    color: var(--muted);
+}
+
+.connection {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 30px;
+    padding: 10px 16px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.dot {
+    width: 8px;
+    height: 8px;
+    background: #d9a044;
+    border-radius: 50%;
+}
+
+.dot.online {
+    background: #2baf70;
+    box-shadow: 0 0 0 4px #2baf7018;
+}
+
+.dot.offline {
+    background: #d45c52;
+}
+
+/* WELCOME */
+
+.welcome {
+    background: linear-gradient(110deg, #174f37, #287b51);
+    border-radius: 19px;
+    padding: 30px 34px;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    overflow: hidden;
+    margin-bottom: 27px;
+    min-height: 170px;
+}
+
+.welcome h2 {
+    font-family: Manrope, sans-serif;
+    font-size: 23px;
+    margin: 0 0 9px;
+}
+
+.welcome p {
+    color: #d4e9dc;
+    font-size: 13px;
+    line-height: 1.7;
+    margin: 0;
+}
+
+.welcome-icon {
+    font-size: 78px;
+    opacity: .9;
+    padding-right: 20px;
+}
+
+/* CARDS */
+
+.section-heading {
+    font-family: Manrope, sans-serif;
+    font-size: 16px;
+    margin: 30px 0 16px;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 17px;
+}
+
+.card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    padding: 21px;
+    box-shadow: 0 4px 16px #1c382308;
+}
+
+.card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.card-label {
+    font-size: 12px;
+    color: var(--muted);
+    font-weight: 600;
+}
+
+.card-icon {
+    width: 35px;
+    height: 35px;
+    border-radius: 10px;
+    display: grid;
+    place-items: center;
+    background: var(--green-light);
+    font-size: 17px;
+}
+
+.value {
+    font-family: Manrope, sans-serif;
+    font-size: 30px;
+    font-weight: 800;
+    margin: 19px 0 5px;
+    letter-spacing: -1px;
+}
+
+.card-note {
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.green { color: var(--green); }
+.orange { color: var(--orange); }
+.red { color: var(--red); }
+
+/* CONTENT GRID */
+
+.content-grid {
+    display: grid;
+    grid-template-columns: 1.7fr 1fr;
+    gap: 18px;
+    margin-top: 20px;
+}
+
+.panel {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    padding: 23px;
+    min-width: 0;
+}
+
+.panel-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+
+.panel-heading h3 {
+    font-family: Manrope, sans-serif;
+    font-size: 15px;
+    margin: 0;
+}
+
+.panel-heading span {
+    font-size: 11px;
+    color: var(--muted);
+}
+
+canvas {
+    width: 100%;
+    height: 210px;
+    display: block;
+    margin-top: 20px;
+}
+
+/* SYSTEM */
+
+.system-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 17px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 12px;
+}
+
+.system-row:last-child {
+    border-bottom: none;
+}
+
+.system-name {
+    color: #78867d;
+}
+
+.system-value {
+    font-weight: 700;
+}
+
+.pill {
+    padding: 5px 9px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 700;
+    background: #f0f2f0;
+    color: #7c8780;
+}
+
+.pill.good {
+    background: #e8f5ec;
+    color: #278052;
+}
+
+.pill.bad {
+    background: #fff0ed;
+    color: #c65c50;
+}
+
+/* CONTROLS */
+
+.controls {
+    margin-top: 20px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+}
+
+.control-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    padding: 22px;
+}
+
+.control-card h3 {
+    font-family: Manrope, sans-serif;
+    font-size: 14px;
+    margin: 0 0 8px;
+}
+
+.control-card p {
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+button {
+    border: none;
+    background: var(--green);
+    color: white;
+    padding: 10px 16px;
+    border-radius: 8px;
+    font-family: inherit;
+    font-weight: 700;
+    font-size: 11px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: var(--green-dark);
+}
+
+button:disabled {
+    opacity: .55;
+    cursor: not-allowed;
+}
+
+footer {
+    text-align: center;
+    color: #9ba69e;
+    font-size: 10px;
+    padding: 35px 0 10px;
+}
+
+@media(max-width: 1050px) {
+    .cards { grid-template-columns: repeat(2, 1fr); }
+    .main { padding: 25px; }
+}
+
+@media(max-width: 720px) {
+    .sidebar { display: none; }
+    .main {
+        margin-left: 0;
+        width: 100%;
+        padding: 20px;
+    }
+    .content-grid, .controls { grid-template-columns: 1fr; }
+    .welcome-icon { display: none; }
+    .topbar { align-items: flex-start; flex-direction: column; }
+}
+
+@media(max-width: 420px) {
+    .cards { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="layout">
+
+<aside class="sidebar">
+    <div class="brand">
+        <div class="brand-icon">🌱</div>
+        <div>
+            <h2>PLANT ATM</h2>
+            <p>SMART PLANT SYSTEM</p>
+        </div>
+    </div>
+
+    <p class="nav-label">WORKSPACE</p>
+    <div class="nav-item active">▦ &nbsp; Overview</div>
+    <div class="nav-item">♧ &nbsp; Plant Monitoring</div>
+    <div class="nav-item">◷ &nbsp; Sensor Analytics</div>
+    <div class="nav-item">⚙ &nbsp; System Settings</div>
+
+    <p class="nav-label" style="margin-top:40px">PROJECT</p>
+    <div class="nav-item">✦ &nbsp; Smart Automation</div>
+</aside>
+
+<main class="main">
+
+    <div class="topbar">
+        <div>
+            <h1>Plant Monitoring</h1>
+            <p>Monitor your plant environment in real time.</p>
+        </div>
+
+        <div class="connection">
+            <span class="dot" id="connectionDot"></span>
+            <span id="connectionText">Connecting...</span>
+        </div>
+    </div>
+
+    <section class="welcome">
+        <div>
+            <h2>Grow smarter. Live greener.</h2>
+            <p>Your intelligent plant monitoring system.<br>
+            Track soil conditions and keep your plants healthy.</p>
+        </div>
+        <div class="welcome-icon">🌿</div>
+    </section>
+
+    <h3 class="section-heading">Live Overview</h3>
+
+    <section class="cards">
+
+        <div class="card">
+            <div class="card-top">
+                <span class="card-label">SOIL MOISTURE</span>
+                <span class="card-icon">💧</span>
+            </div>
+            <div class="value green" id="moisture">--%</div>
+            <div class="card-note">Estimated moisture level</div>
+        </div>
+
+        <div class="card">
+            <div class="card-top">
+                <span class="card-label">SOIL CONDITION</span>
+                <span class="card-icon">🌱</span>
+            </div>
+            <div class="value orange" id="plantStatus">WAITING</div>
+            <div class="card-note">Based on sensor classification</div>
+        </div>
+
+        <div class="card">
+            <div class="card-top">
+                <span class="card-label">WATER PUMP</span>
+                <span class="card-icon">🚰</span>
+            </div>
+            <div class="value" style="font-size:22px">NOT CONNECTED</div>
+            <div class="card-note">Pump automation pending</div>
+        </div>
+
+        <div class="card">
+            <div class="card-top">
+                <span class="card-label">SYSTEM MODE</span>
+                <span class="card-icon">⚙️</span>
+            </div>
+            <div class="value green" style="font-size:22px">MONITORING</div>
+            <div class="card-note">Live sensor monitoring</div>
+        </div>
+
+    </section>
+
+    <div class="content-grid">
+
+        <section class="panel">
+            <div class="panel-heading">
+                <h3>Moisture Analytics</h3>
+                <span>Live sensor history</span>
+            </div>
+            <canvas id="moistureChart"></canvas>
+            <div class="card-note">Estimated moisture percentage over recent readings</div>
+        </section>
+
+        <section class="panel">
+            <div class="panel-heading">
+                <h3>System Status</h3>
+                <span>Hardware</span>
+            </div>
+
+            <div class="system-row">
+                <span class="system-name">Arduino UNO</span>
+                <span class="pill" id="arduinoStatus">WAITING</span>
+            </div>
+
+            <div class="system-row">
+                <span class="system-name">Python Serial</span>
+                <span class="pill" id="pythonStatus">WAITING</span>
+            </div>
+
+            <div class="system-row">
+                <span class="system-name">Flask Server</span>
+                <span class="pill" id="flaskStatus">WAITING</span>
+            </div>
+
+            <div class="system-row">
+                <span class="system-name">Pump Control</span>
+                <span class="pill">PENDING</span>
+            </div>
+        </section>
+
+    </div>
+
+    <section class="controls">
+
+        <div class="control-card">
+            <h3>🌴 Vacation Mode</h3>
+            <p>Vacation Mode is planned for a future automatic watering feature. It does not control the pump yet.</p>
+            <button disabled>Coming Soon</button>
+        </div>
+
+        <div class="control-card">
+            <h3>📡 Sensor Connection</h3>
+            <p>Refresh the dashboard data connection and check the latest sensor reading.</p>
+            <button onclick="getSensorData()">Refresh Sensor Data</button>
+        </div>
+
+    </section>
+
+    <footer>
+        PLANT ATM · SMART PLANT MONITORING SYSTEM · HACKATHON PROTOTYPE
+    </footer>
+
+</main>
+</div>
+
+<script>
+const DRY_RAW = 1023;
+const MOIST_RAW = 350;
+
+const history = [];
+const MAX_POINTS = 25;
+
+function updateConnection(online) {
+    document.getElementById("connectionDot").className =
+        online ? "dot online" : "dot offline";
+
+    document.getElementById("connectionText").innerText =
+        online ? "SYSTEM ONLINE" : "SERVER OFFLINE";
+
+    ["arduinoStatus", "pythonStatus", "flaskStatus"].forEach(id => {
+        const element = document.getElementById(id);
+        element.innerText = online ? "CONNECTED" : "OFFLINE";
+        element.className = online ? "pill good" : "pill bad";
+    });
+}
+
+function drawChart() {
+    const canvas = document.getElementById("moistureChart");
+    const ctx = canvas.getContext("2d");
+
+    const width = canvas.clientWidth;
+    const height = 210;
+    const ratio = window.devicePixelRatio || 1;
+
+    canvas.width = width * ratio;
+    canvas.height = height * ratio;
+    ctx.scale(ratio, ratio);
+
+    ctx.clearRect(0, 0, width, height);
+
+    const left = 30;
+    const right = width - 12;
+    const top = 12;
+    const bottom = height - 25;
+
+    ctx.strokeStyle = "#edf1ed";
+    ctx.lineWidth = 1;
+
+    [0, 25, 50, 75, 100].forEach(value => {
+        const y = bottom - (value / 100) * (bottom - top);
+        ctx.beginPath();
+        ctx.moveTo(left, y);
+        ctx.lineTo(right, y);
+        ctx.stroke();
+
+        ctx.fillStyle = "#98a49b";
+        ctx.font = "10px DM Sans";
+        ctx.fillText(value + "%", 0, y + 3);
+    });
+
+    if (history.length < 2) return;
+
+    const points = history.map((value, index) => ({
+        x: left + (index / (MAX_POINTS - 1)) * (right - left),
+        y: bottom - (value / 100) * (bottom - top)
+    }));
+
+    ctx.beginPath();
+    points.forEach((point, index) => {
+        if (index === 0) ctx.moveTo(point.x, point.y);
+        else ctx.lineTo(point.x, point.y);
+    });
+
+    ctx.strokeStyle = "#27845a";
+    ctx.lineWidth = 3;
+    ctx.lineJoin = "round";
+    ctx.stroke();
+
+    points.forEach(point => {
+        ctx.beginPath();
+        ctx.arc(point.x, point.y, 3, 0, Math.PI * 2);
+        ctx.fillStyle = "#27845a";
+        ctx.fill();
+    });
+}
+
+async function getSensorData() {
+    try {
+        const response = await fetch("/sensor", { cache: "no-store" });
+
+        if (!response.ok) throw new Error("Server unavailable");
+
+        const data = await response.json();
+
+        const raw = Number(data.moisture);
+        if (!Number.isFinite(raw) || raw < 0 || raw > 1023) {
+            throw new Error("Invalid sensor reading");
+        }
+
+        const percentage = Math.max(
+            0,
+            Math.min(100,
+                Math.round((DRY_RAW - raw) /
+                (DRY_RAW - MOIST_RAW) * 100)
+            )
+        );
+
+        document.getElementById("moisture").innerText =
+            percentage + "%";
+
+        const status = data.status || "UNKNOWN";
+        const statusElement = document.getElementById("plantStatus");
+
+        statusElement.innerText = status;
+
+        statusElement.className =
+            "value " + (status === "DRY" ? "orange" : "green");
+
+        history.push(percentage);
+
+        if (history.length > MAX_POINTS) history.shift();
+
+        drawChart();
+        updateConnection(true);
+
+    } catch (error) {
+        updateConnection(false);
+        document.getElementById("plantStatus").innerText = "OFFLINE";
+        document.getElementById("moisture").innerText = "--%";
+    }
+}
+
+window.addEventListener("resize", drawChart);
+
+drawChart();
+getSensorData();
+setInterval(getSensorData, 2000);
+</script>
+
+</body>
+</html>

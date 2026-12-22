@@ -117,7 +117,7 @@ The complete project report is available in the `Documentation` folder.
 
 ## 14. Project Repository
 
-GitHub: [Insert your repository URL here.]
+GitHub: [https://github.com/iblamejayaditya/PLANT-ATM.git]
 
 ---
 

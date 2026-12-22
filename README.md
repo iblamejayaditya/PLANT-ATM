@@ -113,7 +113,7 @@ These are observed prototype readings, not universal sensor calibration values.
 
 ## 13. Project Documentation
 
-The complete project report is available in the `Documentation` folder.
+The complete project report is available in the root directory of this repository.
 
 ## 14. Project Repository
 

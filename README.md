@@ -117,7 +117,7 @@ The complete project report is available in the root directory of this repositor
 
 ## 14. Project Repository
 
-GitHub: [https://github.com/iblamejayaditya/PLANT-ATM.git]
+GitHub: [https://github.com/iblamejayaditya/PLANT-ATM]
 
 ---
 

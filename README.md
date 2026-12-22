@@ -109,7 +109,7 @@ These are observed prototype readings, not universal sensor calibration values.
 
 ## 12. Demonstration Video
 
-[Insert your PLANT ATM demonstration video link here.]
+[https://drive.google.com/drive/folders/1NP8_a78F4qjN7PJ_pdpCDJvLx9f1fISC?usp=sharing]
 
 ## 13. Project Documentation
 
